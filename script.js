@@ -1,3 +1,22 @@
+// Nettoie l'URL (enlève utm_*, etc.) sans recharger la page
+(() => {
+  const url = new URL(window.location.href);
+  let changed = false;
+
+  // Supprime tous les paramètres qui commencent par "utm_"
+  [...url.searchParams.keys()].forEach((k) => {
+    if (k.toLowerCase().startsWith("utm_")) {
+      url.searchParams.delete(k);
+      changed = true;
+    }
+  });
+
+  if (changed) {
+    const clean = url.pathname + (url.search ? `?${url.searchParams.toString()}` : "") + url.hash;
+    window.history.replaceState({}, document.title, clean);
+  }
+})();
+
 // Mise à jour automatique de l'année dans le footer
 document.addEventListener("DOMContentLoaded", () => {
   const yearSpan = document.getElementById("year");
